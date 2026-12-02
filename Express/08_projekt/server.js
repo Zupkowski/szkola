@@ -98,9 +98,9 @@ app.post("/deleteBtn", function (req, res) {
   });
 });
 
-// app.get("/edit", function (req, res) {
-//   res.render("edit.hbs");
-// });
+app.get("/edit", function (req, res) {
+  res.render("edit.hbs");
+});
 app.listen(PORT, function () {
   console.log("port " + PORT);
 });

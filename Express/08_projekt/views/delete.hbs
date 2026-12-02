@@ -1,8 +1,16 @@
 <h3 class="page-title">delete cars page</h3>
 <div class="page_cont">
   <form method="post">
-    <button class="list-btn" formaction="/deleteAll">DELETE ALL CARS</button>
-    <button class="list-btn" formaction="/deleteSelected">DELETE SELECTED</button>
+    <button
+      class="list-btn del-btn"
+      formaction="/deleteAll"
+      onclick="return confirm('confirm deleting all cars')"
+    >DELETE ALL CARS</button>
+    <button
+      class="list-btn del-btn"
+      formaction="/deleteSelected"
+      onclick="return confirm('confirm deleting selected')"
+    >DELETE SELECTED</button>
     {{#if message}}
       <div class="add-msg">{{message}}</div>
     {{/if}}
@@ -29,6 +37,7 @@
               class="list-btn"
               name="{{_id}}"
               formaction="/deleteBtn"
+              onclick="return confirm('confirm deleting car')"
             >DELETE</button></td>
           <td><input type="checkbox" name="{{_id}}" /></td>
         </tr>

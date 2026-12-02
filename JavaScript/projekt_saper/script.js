@@ -17,7 +17,7 @@ function init() {
     }
     return minesPos;
   }
-
+  // dorobic mechanike isFirstClick
   function createMineField(rows, cols, mines) {
     let table = [];
     for (let r = 0; r < rows; r++) {
@@ -54,6 +54,7 @@ function init() {
   }
 
   function startGame() {
+    let isFirstClick = true;
     const fieldHeight = document.getElementById("fieldHeight").value;
     const fieldWidth = document.getElementById("fieldWidth").value;
     const mineCount = document.getElementById("mineCount").value;
@@ -65,58 +66,60 @@ function init() {
     fieldContainer.innerHTML = "";
     fieldContainer.append(minesLeftDisplay);
 
-    const mines = randMinePos(fieldHeight, fieldWidth, mineCount);
-    const table = createMineField(fieldHeight, fieldWidth, mines);
-
     const fieldBody = document.createElement("table");
 
     function fieldClick(field) {
-      const x = parseInt(field.id.split("_")[1]);
-      const y = parseInt(field.id.split("_")[0]);
+      if (!field.classList.contains("rClicked")) {
+        const x = parseInt(field.id.split("_")[1]);
+        const y = parseInt(field.id.split("_")[0]);
 
-      if (!field.classList.contains("clicked")) {
-        if (table[y][x] == "M") {
-          field.children[0].setAttribute("src", "img/bomb.png");
-        } else if (table[y][x] == 0) {
-          for (let v = -1; v < 2; v++) {
-            for (let h = -1; h < 2; h++) {
-              const row = y + v;
-              const col = x + h;
-              if (
-                row < 0 ||
-                row > table.length - 1 ||
-                col < 0 ||
-                col > table[0].length - 1
-              )
-                continue;
-              field.classList.add("clicked");
-              fieldClick(document.getElementById(`${row}_${col}`));
-              field.innerHTML = "";
+        if (!field.classList.contains("clicked")) {
+          if (table[y][x] == "M") {
+            field.children[0].setAttribute("src", "img/bomb.png");
+          } else if (table[y][x] == 0) {
+            for (let v = -1; v < 2; v++) {
+              for (let h = -1; h < 2; h++) {
+                const row = y + v;
+                const col = x + h;
+                if (
+                  row < 0 ||
+                  row > table.length - 1 ||
+                  col < 0 ||
+                  col > table[0].length - 1
+                )
+                  continue;
+                field.classList.add("clicked");
+                fieldClick(document.getElementById(`${row}_${col}`));
+                field.innerHTML = "";
+              }
             }
+          } else {
+            field.innerHTML = table[y][x];
           }
-        } else {
-          field.innerHTML = table[y][x];
+          field.classList.add("clicked");
         }
-        field.classList.add("clicked");
       }
     }
     function fieldRClick(field) {
       // const fieldId = this.parentElement.id.split(";");
       // const fieldValue = table[fieldId[0]][fieldId[1]];
-      if (this.getAttribute("src") == "img/klepa.png") {
-        this.setAttribute("src", "img/flaga.png");
+      if (field.children[0].getAttribute("src") == "img/klepa.png") {
+        field.children[0].setAttribute("src", "img/flaga.png");
         minesLeft--;
-        this.removeEventListener("click", fieldClick);
-      } else if (this.getAttribute("src") == "img/flaga.png") {
-        this.setAttribute("src", "img/pyt.png");
+        field.classList.add("rClicked");
+      } else if (field.children[0].getAttribute("src") == "img/flaga.png") {
+        field.children[0].setAttribute("src", "img/pyt.png");
         minesLeft++;
-        this.removeEventListener("click", fieldClick);
+        field.classList.add("rClicked");
       } else {
-        this.setAttribute("src", "img/klepa.png");
-        this.addEventListener("click", fieldClick);
+        field.children[0].setAttribute("src", "img/klepa.png");
+        field.classList.remove("rClicked");
       }
       minesLeftDisplay.innerText = `Pozostało bomb: ${minesLeft}`;
     }
+
+    const mines = randMinePos(fieldHeight, fieldWidth, mineCount);
+    const table = createMineField(fieldHeight, fieldWidth, mines);
 
     for (let r = 0; r < fieldHeight; r++) {
       const fieldRow = document.createElement("tr");
