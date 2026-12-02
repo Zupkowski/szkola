@@ -1,7 +1,19 @@
 <h1>Logowanie:</h1>
-{{theme}}
-<form action="/login" method="post">
-  <input type="text" name="user" required />
-  <input type="password" name="pass" required />
-  <button type="submit">ZALOGUJ</button>
-</form>
+{{#if username}}
+  <h1 style="color: green">LOGGED IN</h1>
+  User:
+  {{username}}, role:
+  {{role}}
+  <form action="/logout" method="post">
+    <button type="submit">WYLOGUJ</button>
+  </form>
+{{else}}
+  {{#if wrong}}
+    <h1 style="color: red">ZŁE CREDKI!!!</h1>
+  {{/if}}
+  <form action="/login" method="post">
+    LOGIN:<input type="text" name="user" required />
+    HASŁO:<input type="password" name="pass" required />
+    <button type="submit">ZALOGUJ</button>
+  </form>
+{{/if}}

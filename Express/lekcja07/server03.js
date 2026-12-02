@@ -26,19 +26,36 @@ app.use(
 );
 
 const USERS = [
-  { username: "admin", password: "123", role: "admin" },
-  { username: "user", password: "123", role: "user" },
+  { username: "scalak", password: "123", role: "admin" },
+  { username: "octoturge", password: "123", role: "user" },
 ];
 
 app.get("/", function (req, res) {
-  res.render("ex3.hbs");
+  if (req.signedCookies.user) {
+    res.render("ex3.hbs", req.signedCookies.user);
+  } else {
+    res.render("ex3.hbs");
+  }
 });
 
 app.post("/login", function (req, res) {
-  USERS.forEach((u) => {
-    if (u.password == req.body.pass && u.username == req.body.login) {
-    }
-  });
+  const login = USERS.find(
+    (u) => u.password == req.body.pass && u.username == req.body.user,
+  );
+  if (login) {
+    res.cookie(
+      "user",
+      { username: login.username, role: login.role },
+      { signed: true },
+    );
+    res.redirect("/");
+  } else {
+    res.render("ex3.hbs", { wrong: true });
+  }
+});
+
+app.post("/logout", function (req, res) {
+  res.clearCookie("user");
   res.redirect("/");
 });
 
