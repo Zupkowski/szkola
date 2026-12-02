@@ -75,6 +75,9 @@ function init() {
 
         if (!field.classList.contains("clicked")) {
           if (table[y][x] == "M") {
+            setTimeout(() => {
+              alert("PRZEGRAŁEŚ!");
+            }, 0);
             field.children[0].setAttribute("src", "img/bomb.png");
           } else if (table[y][x] == 0) {
             for (let v = -1; v < 2; v++) {

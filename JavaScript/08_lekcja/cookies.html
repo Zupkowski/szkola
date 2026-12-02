@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookies</title>
+  </head>
+  <body>
+    <script>
+      function getCookie(cname) {
+        let cookie = document.cookie
+          .split("; ")
+          .find((c) => c.split("=")[0] === cname);
+        return cookie ? decodeURIComponent(cookie.split("=")[1]) : false;
+      }
+      function setCookie(cName, cValue, exDays) {
+        const date = new Date();
+        date.setTime(date.getTime() + exDays * 24 * 60 * 60 * 1000);
+        let expires = "expires=" + date.toUTCString();
+        document.cookie =
+          cName + "=" + encodeURIComponent(cValue) + ";" + expires + ";path=/";
+      }
+
+      //CWICZENIE 1,2
+      document.cookie = "kolor=niebieski; path=/";
+      document.cookie = "rozmiar=M; path=/";
+      console.log(getCookie("kolor"));
+      console.log(getCookie("rozmiar"));
+      //CWICZENIE 3
+      document.cookie = "kolor=zielony; path=/";
+      console.log(getCookie("kolor"));
+      //CWICZENIE 4
+      document.cookie =
+        "imie=" + encodeURIComponent("Jan Kowalski") + "; path=/";
+      document.cookie = "kod=" + encodeURIComponent("a;b") + "; path=/";
+      console.log(getCookie("imie"));
+      console.log(getCookie("kod"));
+      //CWICZENIE 5
+      const d = new Date();
+      d.setTime(d.getTime() + 7 * 24 * 60 * 60 * 1000);
+      document.cookie =
+        "kolor=niebieski; expires=" + d.toUTCString() + "; path=/";
+      console.log(document.cookie);
+      console.log(getCookie("kolor"));
+      //   console.log(document.getCookie());
+      //CWICZENIE 6
+      document.cookie = "kolor=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+      console.log(getCookie("kolor") == false ? "pusto" : getCookie("kolor"));
+      //CWICZENIE 7
+      setCookie("kolor", "tydzien", 7);
+      console.log(getCookie("kolor"));
+    </script>
+  </body>
+</html>
