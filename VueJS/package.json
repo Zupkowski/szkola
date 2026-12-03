@@ -1,11 +1,11 @@
 {
-  "name": "lekcja01",
+  "name": "vuejs",
   "version": "1.0.0",
   "description": "",
   "license": "ISC",
   "author": "",
   "type": "commonjs",
-  "main": "lekcja.js",
+  "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },

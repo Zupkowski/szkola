@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style></style>
+  </head>
+
+  <body>
+    <div id="app">
+      <form action="/aaa" method="POST" @reset="reset" @submit="submit">
+        <div>
+          <h3>a) blokada zdarzen formularza (submit/reset)</h3>
+          <input type="text" name="tekst" />
+          <button type="reset">RESET</button>
+          <button type="submit">SUBMIT</button>
+          <input
+            type="checkbox"
+            name="check"
+            v-model="checked"
+            @change="onCheckbox"
+          />
+          blokada zdarzen formularza
+        </div>
+        <h3>{{text}}</h3>
+      </form>
+      <div>
+        <h3>b) modyfikator @click.prevent na linku</h3>
+        <a href="https://vuejs.org" @click.prevent="handleLinkClick"
+          >Przejdź do Vue.js</a
+        ><br />
+        <input
+          type="checkbox"
+          name="checkB"
+          v-model="checkedLink"
+          @change="onCheckboxLink"
+        />
+      </div>
+    </div>
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            text: "Formularz sie nie wysyla",
+            checked: true,
+            checkedLink: true,
+          };
+        },
+        methods: {
+          onCheckbox(c) {
+            this.checked = c.target.checked;
+          },
+          onCheckboxLink(c) {
+            this.checkedLink = c.target.checked;
+          },
+          reset(r) {
+            if (this.checked) {
+              r.preventDefault();
+              this.text = "Formularz sie nie resetuje";
+            }
+          },
+          submit(s) {
+            if (this.checked) {
+              s.preventDefault();
+              this.text = "Formularz sie nie wysyla";
+            } else {
+              this.text = "Formularz zresetowany";
+            }
+          },
+          handleLinkClick(l) {
+            if (this.checkedLink) {
+              l.preventDefault();
+            }
+          },
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>

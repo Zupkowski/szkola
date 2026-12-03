@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lekcje VueJS</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+      * {
+        font-family: sans-serif;
+      }
+
+      .lessonDiv {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .lesson {
+        background: rgb(90, 200, 90);
+        border-radius: 7.5px;
+        padding: 5px 25px;
+        text-decoration: none;
+        font-weight: bold;
+        color: white;
+        margin: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Lekcje VueJS</h1>
+    <script>
+      window.onload = () => {
+        const options = {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        };
+        fetch("/fetchme", options)
+          .then(function (response) {
+            return response.json();
+          })
+          .then(function (res) {
+            res.folders.forEach((f, i) => {
+              const lesson = document.createElement("div");
+              lesson.id = f;
+
+              const title = document.createElement("h2");
+              title.innerText = f;
+
+              lesson.append(title);
+
+              res.lessons[i].forEach((l) => {
+                const button = document.createElement("a");
+                button.className = "lesson";
+                button.id = l;
+                button.innerText = l;
+                button.href = `/cwiczenia/${f}/${l}`;
+                lesson.append(button);
+              });
+
+              document.body.append(lesson);
+            });
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
+      };
+    </script>
+  </body>
+</html>

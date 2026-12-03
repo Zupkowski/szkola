@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style></style>
+  </head>
+
+  <body>
+    <h1>02. Forms & Computed</h1>
+    <div id="app">
+      <form>
+        <h3>Uzupelnij dane</h3>
+        <input type="text" minlength="3" /><br />
+        <input type="number" /><br />
+        <input type="text" /><br />
+        <input type="number" /><br />
+        <button type="submit">Generuj profil</button>
+      </form>
+    </div>
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {};
+        },
+        methods: {},
+      }).mount("#app");
+    </script>
+  </body>
+</html>
