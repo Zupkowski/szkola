@@ -8,6 +8,9 @@ const { create } = require("express-handlebars");
 const hbs = create({
   defaultLayout: "main.hbs", // Domyślny layout: views/layouts/main.hbs
   extname: ".hbs", // rozszerzenie plików szablonów
+  helpers: {
+    equals: (a, b) => a === b,
+  },
 });
 
 const Datastore = require("@seald-io/nedb");
@@ -99,8 +102,36 @@ app.post("/deleteBtn", function (req, res) {
 });
 
 app.get("/edit", function (req, res) {
-  res.render("edit.hbs");
+  db.find({}, function (err, query) {
+    res.render("edit.hbs", { cars: query });
+  });
 });
+
+app.post("/editBtn", (req, res) => {
+  db.find({}, function (err, query) {
+    query.forEach((car) => {
+      car.toedit = car._id === req.body.id;
+    });
+    res.render("edit.hbs", { cars: query });
+  });
+});
+
+app.post("/editUpdate", (req, res) => {
+  db.update(
+    { _id: req.body._id },
+    { $set: req.body },
+    {},
+    function (err, count) {},
+  );
+  res.redirect("/edit");
+});
+
+app.post("/editCancel", (req, res) => {
+  db.find({}, function (err, query) {
+    res.redirect("/edit");
+  });
+});
+
 app.listen(PORT, function () {
   console.log("port " + PORT);
 });

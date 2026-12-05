@@ -1,0 +1,27 @@
+<div>
+  <div>{{langs}}</div>
+  <div>{{digits}}</div>
+</div>
+<hr />
+<div>
+  <div>{{langs.[0]}}</div>
+  <div>{{digits.[0].[1]}}</div>
+</div>
+<hr />
+<div>
+  {{#each countries}}
+    <div>{{@index}} - {{this}}</div>
+  {{/each}}
+</div>
+<hr />
+<div>
+  {{#each user}}
+    <div>{{@index}} - {{@key}} - {{this}}</div>
+  {{/each}}
+</div>
+<hr />
+<div>
+  {{#each books}}
+    <div>{{@index}} - {{title}}</div>
+  {{/each}}
+</div>

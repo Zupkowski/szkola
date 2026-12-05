@@ -1,0 +1,78 @@
+<h3 class="page-title">edit / update cars page</h3>
+<div class="page_cont">
+  <form method="post">
+    <table class="list-table">
+      <tr>
+        <th>_id</th>
+        <th>model</th>
+        <th>ubezpieczony</th>
+        <th>benzyna</th>
+        <th>uszkodzony</th>
+        <th>naped4x4</th>
+        <th></th>
+      </tr>
+      {{#each cars}}
+        {{#if toedit}}
+          <tr>
+            <td>{{_id}}</td>
+            <td><input type="text" name="model" value="{{model}}" /></td>
+            <td>
+              <select name="ubezpieczony">
+                <option {{#if (equals ubezpieczony "TAK")}} selected {{/if}}>TAK</option>
+                <option {{#if (equals ubezpieczony "NIE")}} selected {{/if}}>NIE</option>
+              </select>
+            </td>
+            <td>
+              <select name="benzyna">
+                <option {{#if (equals benzyna "TAK")}} selected {{/if}}>TAK</option>
+                <option {{#if (equals benzyna "NIE")}} selected {{/if}}>NIE</option>
+              </select>
+            </td>
+            <td>
+              <select name="uszkodzony">
+                <option {{#if (equals uszkodzony "TAK")}} selected {{/if}}>TAK</option>
+                <option {{#if (equals uszkodzony "NIE")}} selected {{/if}}>NIE</option>
+              </select>
+            </td>
+            <td>
+              <select name="naped4x4">
+                <option {{#if (equals naped4x4 "TAK")}} selected {{/if}}>TAK</option>
+                <option {{#if (equals naped4x4 "NIE")}} selected {{/if}}>NIE</option>
+              </select>
+            </td>
+            <td>
+              <button
+                formaction="/editUpdate"
+                name="_id"
+                value="{{_id}}"
+                class="list-btn update-btn"
+                onclick="return confirm('Czy na pewno?')"
+              >Update</button>
+              <button
+                formaction="/editCancel"
+                class="list-btn cancel-btn"
+              >Cancel</button>
+              </td>
+          </tr>
+        {{else}}
+          <tr>
+            <td>{{_id}}</td>
+            <td>{{model}}</td>
+            <td>{{ubezpieczony}}</td>
+            <td>{{benzyna}}</td>
+            <td>{{uszkodzony}}</td>
+            <td>{{naped4x4}}</td>
+            <td><button
+                formaction="/editBtn"
+                name="id"
+                value="{{_id}}"
+                class="list-btn edit-btn"
+              >EDIT</button>
+              </td>
+          </tr>
+          </tr>
+        {{/if}}
+      {{/each}}
+    </table>
+  </form>
+</div>

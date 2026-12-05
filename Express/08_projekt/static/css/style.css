@@ -120,3 +120,15 @@ main {
 .del-btn {
   margin-bottom: 0.75rem;
 }
+
+.edit-btn {
+  background: gold;
+}
+
+.update-btn {
+  background: cadetblue;
+}
+
+.cancel-btn {
+  background: grey;
+}
