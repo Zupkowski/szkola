@@ -1,4 +1,3 @@
-credki.rtf
 .DS_Store
 jQuery/jquery-4.0.0.js
 Flask/aplikacje-serwerowe
@@ -10,5 +9,4 @@ Flask/aplikacje-serwerowe
 *.zip
 **/node_modules
 **/WelcomeScreen/
-ignoreme/
 settings.json
