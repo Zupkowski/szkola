@@ -107,6 +107,10 @@ main {
   border-top-right-radius: 0.5rem;
 }
 
+.search-table td {
+  padding: 1rem 1.25rem;
+}
+
 .list-btn {
   background: var(--main-blue);
   color: white;
@@ -131,4 +135,9 @@ main {
 
 .cancel-btn {
   background: grey;
+}
+
+.flex {
+  display: flex;
+  gap: 2rem;
 }

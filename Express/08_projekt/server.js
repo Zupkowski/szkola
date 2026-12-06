@@ -51,6 +51,8 @@ app.post("/add", (req, res) => {
     benzyna: req.body.benzyna == "on" ? "TAK" : "NIE",
     uszkodzony: req.body.uszkodzony == "on" ? "TAK" : "NIE",
     naped4x4: req.body.naped4x4 == "on" ? "TAK" : "NIE",
+    rocznik: Math.floor(Math.random() * 37) + 1990,
+    cena: Math.floor(Math.random() * 800001) + 200000,
   };
   db.insert(carObj, function (err, car) {
     const context = {
@@ -129,6 +131,112 @@ app.post("/editUpdate", (req, res) => {
 app.post("/editCancel", (req, res) => {
   db.find({}, function (err, query) {
     res.redirect("/edit");
+  });
+});
+
+app.get("/searchCars", function (req, res) {
+  if (req.query.criterion && req.query.value) {
+    const searchCriteria = req.query.criterion; // np. 'ubezpieczony'
+    const searchValue = req.query.value; // np. 'TAK'
+    const query = {};
+    query[searchCriteria] = searchValue;
+    db.find(query, (err, query) => {
+      res.render("search.hbs", { cars: query });
+    });
+  } else {
+    db.find({}, function (err, query) {
+      res.render("search.hbs", { cars: query });
+    });
+  }
+});
+
+app.post("/generateCars", function (req, res) {
+  const count = req.body.count; // ile samochodów wstawić
+  let added = 0; // ile już wstawiono
+
+  for (let i = 0; i < count; i++) {
+    const car = {
+      model: cars[Math.floor(Math.random() * 4)],
+      ubezpieczony: Math.random() > 0.5 ? "TAK" : "NIE",
+      benzyna: Math.random() > 0.5 ? "TAK" : "NIE",
+      uszkodzony: Math.random() > 0.5 ? "TAK" : "NIE",
+      naped4x4: Math.random() > 0.5 ? "TAK" : "NIE",
+      rocznik: Math.floor(Math.random() * 37) + 1990,
+      cena: Math.floor(Math.random() * 800001) + 200000,
+    };
+
+    db.insert(car, function (err, newDoc) {
+      added++;
+      if (added == count) {
+        res.redirect("/rangeSearch");
+      }
+    });
+  }
+});
+
+app.get("/rangeSearch", (req, res) => {
+  const minPrice = req.query.minPrice;
+  const maxPrice = req.query.maxPrice;
+  const minYear = req.query.minYear;
+  const maxYear = req.query.maxYear;
+
+  db.find({}, function (err, docs) {
+    const globalMinPrice = Math.min(...docs.map((car) => car.cena));
+    const globalMaxPrice = Math.max(...docs.map((car) => car.cena));
+    const globalMinYear = Math.min(...docs.map((car) => car.rocznik));
+    const globalMaxYear = Math.max(...docs.map((car) => car.rocznik));
+
+    if (minPrice && maxPrice && minYear && maxYear) {
+      const query = {
+        cena: {
+          $gte: parseInt(minPrice),
+          $lte: parseInt(maxPrice),
+        },
+        rocznik: {
+          $gte: parseInt(minYear),
+          $lte: parseInt(maxYear),
+        },
+      };
+      db.find(query, function (err, docs) {
+        let context = {
+          cars: docs,
+          minPrice: globalMinPrice,
+          maxPrice: globalMaxPrice,
+          selMinPrice: minPrice,
+          selMaxPrice: maxPrice,
+          minYear: globalMinYear,
+          maxYear: globalMaxYear,
+          selMinYear: minYear,
+          selMaxYear: maxYear,
+        };
+        res.render("range.hbs", context);
+      });
+    } else {
+      const query = {
+        cena: {
+          $gte: parseInt(globalMinPrice),
+          $lte: parseInt(globalMaxPrice),
+        },
+        rocznik: {
+          $gte: parseInt(globalMinYear),
+          $lte: parseInt(globalMaxYear),
+        },
+      };
+      db.find(query, function (err, docs) {
+        let context = {
+          cars: docs,
+          minPrice: globalMinPrice,
+          maxPrice: globalMaxPrice,
+          selMinPrice: globalMinPrice,
+          selMaxPrice: globalMaxPrice,
+          minYear: globalMinYear,
+          maxYear: globalMaxYear,
+          selMinYear: globalMinYear,
+          selMaxYear: globalMaxYear,
+        };
+        res.render("range.hbs", context);
+      });
+    }
   });
 });
 

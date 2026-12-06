@@ -1,0 +1,59 @@
+<h3 class="page-title">search cars page</h3>
+<div class="page_cont">
+  <form action="/searchCars">
+    <div class="flex">
+      <div>
+        Wybierz cechę<br />
+        <input
+          type="radio"
+          name="criterion"
+          value="ubezpieczony"
+          id="ubezpieczony"
+        />
+        <label for="ubezpieczony">Ubezpieczony</label>
+        <input type="radio" name="criterion" value="benzyna" id="benzyna" />
+        <label for="benzyna">Benzyna</label>
+        <input
+          type="radio"
+          name="criterion"
+          value="uszkodzony"
+          id="uszkodzony"
+        />
+        <label for="uszkodzony">Uszkodzony</label>
+        <input type="radio" name="criterion" value="naped4x4" id="naped4x4" />
+        <label for="naped4x4">Napęd 4x4</label>
+      </div>
+      <div>
+        Wybierz wartość<br />
+        <input type="radio" name="value" value="TAK" id="tak" />
+        <label for="tak">TAK</label>
+        <input type="radio" name="value" value="NIE" id="nie" />
+        <label for="nie">NIE</label>
+        <input type="radio" name="value" value="BRAK" id="brak" />
+        <label for="brak">BRAK DANYCH</label>
+      </div>
+    </div>
+    <button type="submit" class="list-btn">WYSZUKAJ POJAZDY</button>
+    <a href="/searchCars">Reset</a>
+  </form>
+  <table class="list-table search-table">
+    <tr>
+      <th>_id</th>
+      <th>model</th>
+      <th>ubezpieczony</th>
+      <th>benzyna</th>
+      <th>uszkodzony</th>
+      <th>naped4x4</th>
+    </tr>
+    {{#each cars}}
+      <tr>
+        <td>{{_id}}</td>
+        <td>{{model}}</td>
+        <td>{{ubezpieczony}}</td>
+        <td>{{benzyna}}</td>
+        <td>{{uszkodzony}}</td>
+        <td>{{naped4x4}}</td>
+      </tr>
+    {{/each}}
+  </table>
+</div>

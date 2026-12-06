@@ -1,0 +1,97 @@
+<h3 class="page-title">advanced search page</h3>
+<div class="page_cont">
+  <div class="flex">
+    <form action="/generateCars" method="post">
+      <select name="count">
+        <option value="1">1 samochód</option>
+        <option value="3">3 samochodów</option>
+        <option value="5">5 samochodów</option>
+        <option value="10">10 samochodów</option>
+        <option value="20">20 samochodów</option>
+      </select><br />
+      <button type="submit" class="list-btn">WYLOSUJ</button>
+    </form>
+    <div>
+      <form action="/rangeSearch" method="get">
+        <div style="display: flex; gap: 3rem;">
+          <div>
+            <label for="minPrice">Cena Od:
+              <span id="minPriceVal">{{selMinPrice}}</span>
+              PLN</label><br />
+            <input
+              type="range"
+              name="minPrice"
+              min="{{minPrice}}"
+              max="{{maxPrice}}"
+              value="{{selMinPrice}}"
+              id="minPrice"
+              oninput="document.getElementById('minPriceVal').innerText = this.value"
+            /><br />
+            <label for="maxPrice">Cena Do:
+              <span id="maxPriceVal">{{selMaxPrice}}</span>
+              PLN</label><br />
+            <input
+              type="range"
+              name="maxPrice"
+              min="{{minPrice}}"
+              max="{{maxPrice}}"
+              value="{{selMaxPrice}}"
+              id="maxPrice"
+              oninput="document.getElementById('maxPriceVal').innerText = this.value"
+            />
+          </div>
+          <div>
+            <label for="minYear">Rok Od:
+              <span id="minYearVal">{{selMinYear}}</span></label><br />
+            <input
+              type="range"
+              name="minYear"
+              min="{{minYear}}"
+              max="{{maxYear}}"
+              value="{{selMinYear}}"
+              id="maxYear"
+              oninput="document.getElementById('minYearVal').innerText = this.value"
+            /><br />
+            <label for="maxYear">Rok Od:
+              <span id="maxYearVal">{{selMaxYear}}</span></label><br />
+            <input
+              type="range"
+              name="maxYear"
+              min="{{minYear}}"
+              max="{{maxYear}}"
+              value="{{selMaxYear}}"
+              id="maxYear"
+              oninput="document.getElementById('maxYearVal').innerText = this.value"
+            />
+          </div>
+        </div>
+        <button type="submit" class="list-btn">FILTRUJ</button>
+      </form>
+    </div>
+  </div>
+
+  <table class="list-table search-table">
+    <tr>
+      <th>_id</th>
+      <th>model</th>
+      <th>rocznik</th>
+      <th>cena</th>
+      <th>ubezpieczony</th>
+      <th>benzyna</th>
+      <th>uszkodzony</th>
+      <th>naped4x4</th>
+    </tr>
+    {{#each cars}}
+      <tr>
+        <td>{{_id}}</td>
+        <td>{{model}}</td>
+        <td>{{rocznik}}</td>
+        <td>{{cena}}</td>
+        <td>{{ubezpieczony}}</td>
+        <td>{{benzyna}}</td>
+        <td>{{uszkodzony}}</td>
+        <td>{{naped4x4}}</td>
+      </tr>
+    {{/each}}
+  </table>
+</div>
