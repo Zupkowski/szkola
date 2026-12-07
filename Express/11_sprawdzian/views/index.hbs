@@ -1,0 +1,50 @@
+<h1>Sklep</h1>
+<div class="flex index-upper-cont">
+  <div class="box index-box">
+    <form>
+      <select name="category">
+        {{#each categories}}
+          <option>{{category}}</option>
+        {{/each}}
+      </select><br />
+      {{#each products}}
+        <input
+          type="radio"
+          name="radio"
+          value="{{firstLetter title}}"
+        />{{firstLetter title}}
+      {{/each}}<br />
+      <button type="submit" formaction="/filter" class="button">FILTRUJ</button>
+    </form>
+  </div>
+  <div class="box index-box">
+    <form method="post">
+      Nazwa:<br />
+      <input type="text" name="title" placeholder="Produkt" /><br />
+      Kategoria:<br />
+      <select name="category">
+        {{#each categories}}
+          <option>{{category}}</option>
+        {{/each}}
+      </select><br />
+      Cena:<br />
+      <input type="number" name="price" min="0" value="0" /><br />
+
+      <button type="submit" formaction="/add" class="button">DODAJ PRODUKT</button>
+    </form>
+  </div>
+</div>
+<table>
+  <tr>
+    <th>NAZWA</th>
+    <th>KATEGORIA</th>
+    <th>CENA</th>
+  </tr>
+  {{#each products}}
+    <tr>
+      <td>{{title}}</td>
+      <td>{{category}}</td>
+      <td class="price">{{fixPrice price}}</td>
+    </tr>
+  {{/each}}
+</table>
