@@ -15,52 +15,48 @@
       <form action="/rangeSearch" method="get">
         <div style="display: flex; gap: 3rem;">
           <div>
-            <label for="minPrice">Cena Od:
-              <span id="minPriceVal">{{selMinPrice}}</span>
-              PLN</label><br />
+            Cena Od:
+            <span id="minPriceVal">{{selMinPrice}}</span>
+            PLN<br />
             <input
               type="range"
               name="minPrice"
               min="{{minPrice}}"
               max="{{maxPrice}}"
               value="{{selMinPrice}}"
-              id="minPrice"
               oninput="document.getElementById('minPriceVal').innerText = this.value"
             /><br />
-            <label for="maxPrice">Cena Do:
-              <span id="maxPriceVal">{{selMaxPrice}}</span>
-              PLN</label><br />
+            Cena Do:
+            <span id="maxPriceVal">{{selMaxPrice}}</span>
+            PLN<br />
             <input
               type="range"
               name="maxPrice"
               min="{{minPrice}}"
               max="{{maxPrice}}"
               value="{{selMaxPrice}}"
-              id="maxPrice"
               oninput="document.getElementById('maxPriceVal').innerText = this.value"
             />
           </div>
           <div>
-            <label for="minYear">Rok Od:
-              <span id="minYearVal">{{selMinYear}}</span></label><br />
+            Rok Od:
+            <span id="minYearVal">{{selMinYear}}</span><br />
             <input
               type="range"
               name="minYear"
               min="{{minYear}}"
               max="{{maxYear}}"
               value="{{selMinYear}}"
-              id="maxYear"
               oninput="document.getElementById('minYearVal').innerText = this.value"
             /><br />
-            <label for="maxYear">Rok Od:
-              <span id="maxYearVal">{{selMaxYear}}</span></label><br />
+            Rok Od:
+            <span id="maxYearVal">{{selMaxYear}}</span><br />
             <input
               type="range"
               name="maxYear"
               min="{{minYear}}"
               max="{{maxYear}}"
               value="{{selMaxYear}}"
-              id="maxYear"
               oninput="document.getElementById('maxYearVal').innerText = this.value"
             />
           </div>

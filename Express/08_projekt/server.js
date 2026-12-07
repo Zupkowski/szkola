@@ -62,12 +62,14 @@ app.post("/add", (req, res) => {
   });
 });
 
+//obsluga strony list
 app.get("/list", function (req, res) {
   db.find({}, function (err, query) {
     res.render("list.hbs", { cars: query });
   });
 });
 
+//obsluga strony delete
 app.get("/delete", function (req, res) {
   db.find({}, function (err, query) {
     res.render("delete.hbs", { cars: query });

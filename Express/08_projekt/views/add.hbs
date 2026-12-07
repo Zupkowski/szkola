@@ -1,15 +1,15 @@
 <h3 class="page-title">add car page</h3>
 <form action="/add" method="post" class="page_cont">
   {{#if message}}
-    <div class="add-msg">{{message}}</div>
+    <div class="message">{{message}}</div>
   {{/if}}
-  <label for="ubezpieczony">Ubezpieczony</label>
+  Ubezpieczony
   <input type="checkbox" name="ubezpieczony" /><br />
-  <label for="benzyna">Benzyna</label>
+  Benzyna
   <input type="checkbox" name="benzyna" /><br />
-  <label for="uszkodzony">Uszkodzony</label>
+  Uszkodzony
   <input type="checkbox" name="uszkodzony" /><br />
-  <label for="naped4x4">Napęd 4x4</label>
+  Napęd 4x4
   <input type="checkbox" name="naped4x4" /><br />
   <button type="submit" class="button-submit">ADD</button>
 </form>
