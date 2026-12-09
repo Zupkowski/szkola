@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #playfield .piece {
+            box-sizing: border-box;
+        }
+
+        .piece {
+            width: 50px;
+            height: 50px;
+            border: solid 1px;
+            float: left;
+        }
+
+        #playfield {
+            width: 500px;
+            height: 500px;
+        }
+    </style>
+    <script defer src="script.js"></script>
+    <script>
+        const game = {
+            gameArray: [],
+            size: 10,
+            init: function () {
+                this.createPlayfield();
+            },
+            createPlayfield: function () {
+                const pf = document.getElementById("playfield");
+                for (let i = 0; i < this.size; i++) {
+                    this.gameArray[i] = []
+                    for (let j = 0; j < this.size; j++) {
+                        const el = document.createElement("div");
+                        el.classList.add("piece")
+                        this.gameArray[i][j] = {
+                            x: i,
+                            el: el,
+                            isShip: 0
+                        }
+                        el.innerText = this.gameArray[i][j].isShip;
+                        pf.append(el);
+                    }
+                }
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            game.init()
+        });
+
+    </script>
+</head>
+
+<body onload="">
+    <div id="playfield"></div>
+    <script>
+
+    </script>
+</body>
+
+</html>

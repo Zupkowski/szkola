@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        czlowiek = {
+            cechy: {
+                wzrost: 176,
+                upierdliwy: true
+            },
+            planeta: "Ziemia",
+            0: "lool",
+            krzyknij: function (co) {
+                console.log("aaaaa!!!! " + co);
+            },
+            getPlaneta: function () { // () => 
+                console.log(this);
+                console.log(this.planeta)
+            },
+            createEl() {
+                const el = document.createElement("button");
+                el.innerText = "KLIK";
+                console.log("!!!", this)
+
+                /*
+                const dys = this;
+                el.onclick = function () {
+                    console.log(this, dys); // el , obiekt
+                    this.innerText = dys.planeta;
+                }*/
+
+                /*
+                el.onclick = function (e) {
+                    console.log(this, e.target); // obiekt, el
+                    e.target.innerText = this.planeta;
+                }.bind(this)
+                */
+
+                el.onclick = (e) => {
+                    console.log(this, e.target); // obiekt, el
+                    e.target.innerText = this.planeta;
+                }
+                document.body.append(el);
+            }
+        }
+        console.log(czlowiek.cechy.upierdliwy)
+        console.log(czlowiek['0'])
+        czlowiek.krzyknij("LOL")
+    </script>
+</head>
+
+<body onload="czlowiek.createEl()">
+
+</body>
+
+</html>
