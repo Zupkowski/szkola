@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+      .wizytowka {
+        border: 1px solid black;
+        padding: 10px;
+        margin: 10px;
+        width: 250px;
+      }
+      .redir {
+        background: grey;
+        width: 100%;
+        padding: 3px;
+        border: 1px solid green;
+      }
+    </style>
+  </head>
+  <body>
+    <template id="template">
+      <div class="wizytowka">
+        <h3>Nagłówek wizytówki</h3>
+        Imie: {{this.imie ? this.imie : "nie określono"}}<br />
+        Nazwisko: {{this.nazwisko ? this.nazwisko : "nie określono"}}<br />
+        Wiek: {{this.wiek ? this.wiek : "nie określono"}}<br />
+        Zawód: {{this.zawod ? this.zawod : "nie określono"}}<br />
+        <span class="redir">props przekazany do komponentu</span>
+        <pre>{{JSON.stringify(this.$props, null,5)}}</pre>
+      </div>
+    </template>
+    <div id="app">
+      <h1>{{ title }}</h1>
+      <wizytowka-a nazwisko="Nowak" wiek="30" zawod="Kierowca"></wizytowka-a>
+      <wizytowka-a imie="Adam" nazwisko="Kowalski" wiek="18"></wizytowka-a>
+      <wizytowka-a imie="Joanna" wiek="40" zawod="Księgowa"></wizytowka-a>
+    </div>
+    <script>
+      const wizytowkaA = {
+        template: "#template",
+        props: ["imie", "nazwisko", "wiek", "zawod"],
+      };
+      Vue.createApp({
+        data() {
+          return {
+            title: "03-components-props",
+          };
+        },
+        components: {
+          "wizytowka-a": wizytowkaA,
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>

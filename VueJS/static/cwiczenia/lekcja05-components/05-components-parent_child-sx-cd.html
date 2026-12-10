@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style></style>
+  </head>
+  <body>
+    <template id="template">
+      <h2>child-component</h2>
+      <h3>{{this.propX}}</h3>
+      <pre>{{JSON.stringify(this.$props, null,5)}}</pre>
+    </template>
+    <div id="app">
+      <h1>{{ title }}</h1>
+      <button @click="modify">dodaj 1</button>
+      <test-component v-bind:prop-x="x"></test-component>
+      <test-component v-bind:prop-x="x"></test-component>
+      <test-component v-bind:prop-x="x"></test-component>
+    </div>
+    <script>
+      const TestComponent = {
+        template: "#template",
+        props: ["propX"],
+      };
+      Vue.createApp({
+        data() {
+          return {
+            title: "05-components-parent_child-sx-cd",
+            header: "default header",
+            firstName: "default name",
+            age: "defaut age",
+          };
+        },
+        components: { "test-component": TestComponent },
+        methods: {
+          modify() {
+            this.x = Math.pow(this.x, 2);
+          },
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>

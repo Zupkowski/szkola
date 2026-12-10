@@ -15,12 +15,14 @@ app.get("/fetchme", function (req, res) {
       "lekcja02 - arrays - methods - computed",
       "lekcja03 - events - methods",
       "lekcja04 - forms - json",
+      "lekcja05-components",
     ],
     lessons: [
       fs.readdirSync(__dirname + "/static/cwiczenia/lekcja01"),
       fs.readdirSync(__dirname + "/static/cwiczenia/lekcja02"),
       fs.readdirSync(__dirname + "/static/cwiczenia/lekcja03"),
       fs.readdirSync(__dirname + "/static/cwiczenia/lekcja04 - forms - json"),
+      fs.readdirSync(__dirname + "/static/cwiczenia/lekcja05-components"),
     ],
   };
   res.send(JSON.stringify(lekcje, null, 5));

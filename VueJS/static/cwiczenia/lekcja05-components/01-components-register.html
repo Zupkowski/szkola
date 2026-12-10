@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+      h3 {
+        border: 5px solid black;
+        width: 200px;
+        height: 50px;
+        border-radius: 5px;
+        background: rgb(220, 255, 230);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      h4 {
+        border: 5px solid rgb(50, 180, 150);
+        width: 200px;
+        height: 50px;
+        border-radius: 5px;
+        background: rgb(220, 255, 230);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      h5 {
+        border: 5px solid rgb(220, 220, 220);
+        width: 200px;
+        height: 50px;
+        border-radius: 5px;
+        background: rgb(235, 235, 240);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <h1>{{ title }}</h1>
+      <items-component></items-component>
+      <items-component></items-component>
+      <items-component></items-component>
+      <change-title-component></change-title-component>
+      <add-item-component></add-item-component>
+    </div>
+    <script>
+      const ItemsComponent = {
+        template: "<h3>ItemsComponent</h3>",
+      };
+      const AddItemComponent = {
+        template: "<h4>AddItemComponent</h4>",
+      };
+      const ChangeTitleComponent = {
+        template: "<h5>ChangeTitleComponent</h5>",
+      };
+      Vue.createApp({
+        data() {
+          return {
+            title: "01-components-register",
+          };
+        },
+        components: {
+          "items-component": ItemsComponent,
+          "add-item-component": AddItemComponent,
+          "change-title-component": ChangeTitleComponent,
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>

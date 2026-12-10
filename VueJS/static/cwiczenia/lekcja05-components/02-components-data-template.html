@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+      .wizytowka {
+        border: 1px solid grey;
+        border-radius: 10px;
+        width: 200px;
+        margin: 10px;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <template id="wizytowkaTemplate">
+      <div class="wizytowka">
+        <h2>Moja wizytówka</h2>
+        Imie: {{this.imie}}<br />
+        Nazwisko: {{this.nazwisko}}<br />
+        Wiek: {{this.wiek}}<br />
+        Zawód: {{this.zawod}}
+      </div>
+    </template>
+    <div id="app">
+      <h1>{{ title }}</h1>
+      <wizytowka-a></wizytowka-a>
+      <wizytowka-a></wizytowka-a>
+      <wizytowka-a></wizytowka-a>
+    </div>
+    <script>
+      const wizytowkaA = {
+        template: "#wizytowkaTemplate",
+
+        data() {
+          return {
+            imie: "Jan",
+            nazwisko: "Nowak",
+            wiek: 30,
+            zawod: "Informatyk",
+          };
+        },
+
+        methods: {},
+      };
+      Vue.createApp({
+        data() {
+          return {
+            title: "02-components-data-template",
+          };
+        },
+        components: {
+          "wizytowka-a": wizytowkaA,
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>
