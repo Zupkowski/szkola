@@ -5,12 +5,12 @@
 
 //$dni = ["Pn", "Wt", "Sr", "Czw", "Pt", "Sb", "Nd"];
 $dni = [];
-$mc =  8; //date("n");
+$mc = 8; //date("n");
 $rok = 2027; //date("Y");
 
 
 $fmt = new IntlDateFormatter(
-    'zh_CN',
+    'pl_PL',
     IntlDateFormatter::FULL,
     IntlDateFormatter::NONE,
     'Europe/Warsaw'
@@ -39,7 +39,8 @@ for ($i = 1; $i < $puste; $i++) {
 for ($i = 1; $i <= $len; $i++) {
     $html .= "<td>$i</td>";
     $licznik++;
-    if ($licznik % 7 == 0) $html .= "<tr>";
+    if ($licznik % 7 == 0)
+        $html .= "<tr>";
 }
 $html .= "</html>";
 echo $html;

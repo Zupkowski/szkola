@@ -1,54 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
+<style>
+    <?php include('style.css') ?>
+</style>
+<?php
+include 'connection.php';
+$conn = mysqli_connect($address, $user, $pass, $db);
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projekt PLANER</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+$locale = 'pl_PL';
+$timezone = 'Europe/Warsaw';
+$date = new DateTime();
+$date->setTimestamp(time());
 
-<body>
+$month = isset($_POST['month']) ? $_POST['month'] : "";
+$year = isset($_POST['year']) ? $_POST['year'] : "";
 
-    <?php
-    // include 'connection.php';
-    // $conn = mysqli_connect($address, $user, $pass, $db);
-    $locale = 'en_US';
-    $timezone = 'Europe/Warsaw';
-    $date = new DateTime();
-    $date->setTimestamp(time());
+$month_st_day = date("N", mktime(1, 1, 1, $mc, 1, $rok));
+$month_len = date("t", mktime(1, 1, 1, $mc, 1, $rok));
 
-    $locale_formatter = new IntlDateFormatter(
-        $locale,
-        IntlDateFormatter::LONG,
-        IntlDateFormatter::NONE,
-        $timezone,
-    );
-    ?>
-    <form>
-        <select name="month">
+$dni = [];
+
+$locale_formatter = new IntlDateFormatter(
+    $locale,
+    IntlDateFormatter::LONG,
+    IntlDateFormatter::NONE,
+    $timezone,
+);
+
+$now = new DateTime();
+$locale_formatter->setPattern('E');
+echo "<tr>";
+for ($i = 1; $i <= 7; $i++) {
+    array_push($dni, $locale_formatter->format($now->setDate(1, 1, $i)));
+}
+echo "</tr>";
+// echo ($local)
+?>
+
+<form method="post">
+    <select name="month" onchange="">
+        <?php
+        for ($month = 1; $month <= 12; $month++) {
+            $locale_formatter->setPattern('LLLL');
+            echo "<option value=\"$month\">" . $locale_formatter->format(mktime(1, 1, 1, $month, 1, 1));
+        }
+        ;
+        ?>
+    </select>
+    <select name="year">
+        <?php
+        $current_year = $date->format("Y");
+        for ($i = -1; $i <= 1; $i++) {
+            echo "<option>" . $current_year + $i;
+        }
+        ?>
+    </select>
+    <button type="submit">ok</button>
+    <table>
+        <tr>
             <?php
-            for ($month = 1; $month <= 12; $month++) {
-                $locale_formatter->setPattern('LLLL');
-                echo "<option value=\"$month\">" . $locale_formatter->format(mktime(1, 1, 1, $month, 1, 1));
+            foreach ($dni as $day) {
+                echo "<td>" . $day . "</td>";
             }
-            ;
             ?>
-        </select>
-        <select name="year">
-            <?php
-            $current_year = $date->format("Y");
-            echo "<option>" . $current_year - 1;
-            echo "<option>" . $current_year;
-            echo "<option>" . $current_year + 1;
-            ?>
-        </select>
-        <table>
-            <php>
+        </tr>
 
-            </php>
-        </table>
-    </form>
-</body>
+        <?php
 
-</html>
+        ?>
+
+
+    </table>
+</form>
