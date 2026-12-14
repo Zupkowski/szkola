@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style></style>
+  </head>
+  <body>
+    <button id="show">SHOW DIALOG</button>
+    <dialog id="dialog">
+      <h1>TEST</h1>
+      <form>
+        <input type="text" name="tekst" />
+        <button type="submit">WYŚLIJ</button>
+      </form>
+      <button id="closeDialog">CLOSE</button>
+    </dialog>
+    <script>
+      document.getElementById("show").addEventListener("click", () => {
+        document.getElementById("dialog").showModal();
+      });
+      document.getElementById("closeDialog").onclick = () => {
+        document.getElementById("dialog").close();
+      };
+    </script>
+  </body>
+</html>
