@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #box {
+        width: 400px;
+        height: 400px;
+        padding: 50px;
+        border: 1px solid black;
+        margin-top: 8px;
+        position: relative;
+      }
+      .square {
+        position: absolute;
+        box-sizing: border-box;
+        background: cornflowerblue;
+        border: 1px solid blue;
+        box-shadow: 2px 4px 12px darkblue;
+      }
+    </style>
+  </head>
+  <body>
+    <input type="number" id="n" value="14" required />
+    <button id="create">Generuj</button>
+    <div id="box"></div>
+    <script>
+      const btn = document.getElementById("create");
+      const cont = document.getElementById("box");
+
+      function randPos() {
+        return Math.floor(Math.random() * 400);
+      }
+
+      function randSize() {
+        return Math.floor(Math.random() * 90) + 10;
+      }
+
+      function create() {
+        const n = document.getElementById("n").value;
+        cont.innerHTML = "";
+        let posList = [];
+        for (let i = 0; i < n; i++) {
+          let x = randPos();
+          let y = randPos();
+          let sz = randSize();
+
+        //   while (
+        //     (posList.filter(
+        //       (pos) => pos[0] - x > sz && pos[1] - y > sz,
+        //     ).length = 0)
+        //   ) {
+        //     x = randPos();
+        //     y = randPos();
+        //   }
+          posList.push([x, y, sz]);
+
+          const el = document.createElement("div");
+          el.classList.add("square");
+          el.style.width = posList[i][2] + "px";
+          el.style.height = posList[i][2] + "px";
+          el.style.left = posList[i][0] + "px";
+          el.style.top = posList[i][1] + "px";
+          cont.append(el);
+
+          el.addEventListener("click", () => {
+            el.remove();
+          });
+        }
+      }
+
+      btn.addEventListener("click", create);
+    </script>
+  </body>
+</html>
