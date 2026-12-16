@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <input type="text" width="24" id="input" readonly />
+        <script>
+            const input = document.getElementById("input");
+            let tekst =
+                "Lorem ipsum dolor sit amet consectetur adipisicing elit.     ";
+            let tekst_array = tekst.split("");
+            function scroll_text() {
+                tekst_array.push(tekst_array.shift());
+                input.value = tekst_array.join("");
+            }
+
+            setInterval(scroll_text, 100);
+        </script>
+    </body>
+</html>

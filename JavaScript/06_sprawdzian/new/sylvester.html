@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            function sylvester(n) {
+                let array = [2];
+                for (let i = 0; i < n - 1; i++) {
+                    array.push(array[i] ** 2 - array[i] + 1);
+                }
+                return array;
+            }
+
+            // function sylvesterR(n) {
+            //     if (n <= 1) return [2];
+            //     const prev = sylvester(n - 1);
+            //     const last = prev[prev.length - 1];
+            //     return [...prev, last ** 2 - last + 1];
+            // }
+
+            console.log(sylvester(5));
+            // console.log(sylvesterR(5));
+        </script>
+    </body>
+</html>

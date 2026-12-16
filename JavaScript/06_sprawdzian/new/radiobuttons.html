@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            let pos = 0;
+
+            function makeRadios(n) {
+                for (let i = 0; i < n; i++) {
+                    const radio = document.createElement("input");
+                    radio.type = "radio";
+                    radio.name = "radio";
+                    radio.id = i;
+                    document.body.append(radio);
+                }
+            }
+
+            makeRadios(20);
+
+            function main() {
+                if (pos > 19) {
+                    pos = 0;
+                    last_pos = 0;
+                }
+                if (pos % 2 === 0) {
+                    document.getElementById(pos).checked = true;
+                }
+                pos++;
+            }
+
+            setInterval(main, 400);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            button {
+                border: 2px solid grey;
+                border-radius: 2px;
+                margin: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        Ilość punktów:
+        <div id="pointCount">0</div>
+        <div id="gameContainer"></div>
+        <script>
+            const cont = document.getElementById("gameContainer");
+            const pointsDisp = document.getElementById("pointCount");
+
+            function isPrime(number) {
+                let count = 0;
+                for (let i = 1; i <= number; i++) {
+                    if (number % i === 0) {
+                        count++;
+                    }
+                }
+                return count === 2 ? true : false;
+            }
+
+            function randPrime() {
+                let n = Math.floor(Math.random() * 100) + 1;
+                return isPrime(n) ? n : randPrime();
+            }
+
+            function randNPrime() {
+                let n = Math.floor(Math.random() * 100) + 1;
+                return !isPrime(n) && n % 2 != 0 ? n : randNPrime();
+            }
+
+            function randPos() {
+                return Math.floor(Math.random() * 20);
+            }
+
+            function primeEvent() {
+                this.style.background = "lime";
+                this.disabled = true;
+                this.removeEventListener("click", primeEvent);
+                pointsDisp.innerHTML = parseInt(pointsDisp.innerHTML) + 1;
+            }
+            function NPrimeEvent() {
+                this.style.background = "pink";
+                this.removeEventListener("click", NPrimeEvent);
+                this.disabled = true;
+                pointsDisp.innerHTML = parseInt(pointsDisp.innerHTML) - 1;
+            }
+
+            let numbers = [];
+
+            for (let i = 0; i < 5; i++) {
+                numbers.push(randPrime());
+            }
+            for (let i = 0; i < 15; i++) {
+                numbers.push(randNPrime());
+            }
+
+            let used = [];
+            for (let i = 0; i < 20; i++) {
+                let pos = randPos();
+                while (used.includes(pos)) {
+                    pos = randPos();
+                }
+                const button = document.createElement("button");
+                button.innerHTML = numbers[pos];
+                if (isPrime(numbers[pos])) {
+                    button.addEventListener("click", primeEvent);
+                } else {
+                    button.addEventListener("click", NPrimeEvent);
+                }
+                cont.append(button);
+            }
+        </script>
+    </body>
+</html>

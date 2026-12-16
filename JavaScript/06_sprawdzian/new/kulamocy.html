@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            #kula {
+                margin: 25px;
+                width: 150px;
+                height: 150px;
+                border-radius: 50%;
+                background: cornflowerblue;
+                color: white;
+                font-weight: bolder;
+                font-size: 30px;
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                user-select: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="kula">KULA</div>
+        <script>
+            const kula = document.getElementById("kula");
+            let size = 150;
+
+            function kulaGrow() {
+                if (size < 300) {
+                    size++;
+                    kula.style.width = size + "px";
+                    kula.style.height = size + "px";
+                    clearInterval(shrink);
+                } else {
+                    kula.innerHTML = "MAX POWER!!!";
+                    kula.style.background = "red";
+                }
+            }
+
+            function kulaShrink() {
+                if (size <= 150) {
+                    clearInterval(shrink);
+                } else {
+                    size--;
+                    kula.innerHTML = "KULA";
+                    kula.style.background = "cornflowerblue";
+                    kula.style.width = size + "px";
+                    kula.style.height = size + "px";
+                }
+            }
+
+            let grow = "";
+            let shrink = "";
+
+            kula.addEventListener("mousedown", () => {
+                grow = setInterval(kulaGrow, 25);
+                clearInterval(shrink);
+            });
+            kula.addEventListener("mouseup", () => {
+                shrink = setInterval(kulaShrink, 25);
+                clearInterval(grow);
+            });
+        </script>
+    </body>
+</html>

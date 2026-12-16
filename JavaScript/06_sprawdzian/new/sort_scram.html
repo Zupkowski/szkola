@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            #cont {
+                font-size: 50px;
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="cont"></div>
+        <button id="asc">Sortuj rosnąco</button>
+        <button id="desc">Sortuj malejąco</button>
+        <button id="scramble">Tasuj</button>
+        <script>
+            const cont = document.getElementById("cont");
+
+            function randNum(N) {
+                let number = [];
+                for (let i = 0; i < N; i++) {
+                    number.push(Math.floor(Math.random() * 10));
+                }
+                return number;
+            }
+
+            function randPos(N) {
+                return Math.floor(Math.random() * N);
+            }
+
+            let numberArray = randNum(10);
+            let number = numberArray.join("");
+
+            document.getElementById("cont").innerHTML = number;
+
+            document.getElementById("asc").addEventListener("click", () => {
+                numberArray.sort();
+                console.log(numberArray);
+                number = numberArray.join("");
+                console.log(number);
+                document.getElementById("cont").innerHTML = number;
+            });
+            document.getElementById("desc").addEventListener("click", () => {
+                numberArray.reverse();
+                number = numberArray.join("");
+                document.getElementById("cont").innerHTML = number;
+            });
+            document
+                .getElementById("scramble")
+                .addEventListener("click", () => {
+                    let newArray = [];
+                    let i = 0;
+                    let used = [];
+                    while (i < numberArray.length) {
+                        let pos = randPos(numberArray.length);
+                        if (used.includes(pos)) {
+                            pos = randPos(numberArray.length);
+                        } else {
+                            newArray[pos] = numberArray[i];
+                            used.push(pos);
+                            i++;
+                        }
+                    }
+                    numberArray = newArray;
+                    number = numberArray.join("");
+                    document.getElementById("cont").innerHTML = number;
+                    // numberArray = numberArray.sort(
+                    //     (a, b) => Math.random() - 0.5,
+                    // );
+                });
+        </script>
+    </body>
+</html>

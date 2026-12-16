@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            .box {
+                margin: 10px;
+                width: 100px;
+                height: 100px;
+                background: grey;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <script>
+            function randColor() {
+                return "#" + Math.floor(Math.random() * 16777216).toString(16);
+            }
+
+            let box = document.querySelectorAll(".box");
+
+            for (let i = 0; i < box.length; i++) {
+                box[i].addEventListener("click", () => {
+                    if (!box[i].classList.contains("clicked")) {
+                        box[i].classList.add("clicked");
+                        box[i].style.background = randColor();
+                    }
+                });
+                box[i].addEventListener("dblclick", () => {
+                    box.forEach((e) => {
+                        e.classList.remove("clicked");
+                        e.style.background = "";
+                    });
+                });
+            }
+        </script>
+    </body>
+</html>

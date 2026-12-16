@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            function fiboDesc(N) {
+                let array = [];
+                let a = 0;
+                let b = 1;
+                let temp = 0;
+                for (let i = 0; i < N; i++) {
+                    array.push(a);
+                    temp = a;
+                    a = b;
+                    b = b + temp;
+                }
+                return array.reverse();
+            }
+
+            console.log(fiboDesc(6));
+        </script>
+    </body>
+</html>
