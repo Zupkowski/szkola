@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            * {
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            }
+            table,
+            td {
+                border: 1px solid black;
+                border-collapse: collapse;
+            }
+            td {
+                width: 75px;
+                height: 75px;
+                font-size: 30px;
+                text-align: center;
+                vertical-align: middle;
+            }
+        </style>
+    </head>
+    <body>
+        <button id="start">START</button>
+        <table id="table"></table>
+        <script>
+            function createField(n) {
+                for (let i = 0; i < n; i++) {
+                    const tr = document.createElement("tr");
+                    for (let j = 0; j < n; j++) {
+                        const td = document.createElement("td");
+                        td.id = i + ";" + j;
+                        tr.append(td);
+                    }
+                    document.getElementById("table").append(tr);
+                }
+            }
+            createField(5);
+
+            function nextRandField(y, x, max) {
+                let randX = x;
+                let randY = y;
+                if (Math.random() <= 0.5) {
+                    randX = Math.random() <= 0.5 ? x + 1 : x - 1;
+                    while (randX < 0 || randX > max || randX == x) {
+                        randX = Math.random() <= 0.5 ? x + 1 : x - 1;
+                    }
+                } else {
+                    randY = Math.random() <= 0.5 ? y + 1 : y - 1;
+                    while (randY <= 0 || randY > max || randY == y) {
+                        randY = Math.random() <= 0.5 ? y + 1 : y - 1;
+                    }
+                }
+                return [randY, randX];
+            }
+
+            function game() {
+                document.getElementById("table").innerHTML = "";
+                createField(5);
+                let counter = 1;
+                x = 0;
+                y = 0;
+                let lastId = "0;0";
+                const interval = setInterval(() => {
+                    const pos = nextRandField(y, x, 4);
+                    y = pos[0];
+                    x = pos[1];
+                    if (counter == 1) {
+                        y = 0;
+                        x = 0;
+                    }
+                    const el = document.getElementById(`${y};${x}`);
+                    const lastEl = document.getElementById(lastId);
+                    console.log(x, y);
+                    lastEl.style.fontWeight = "normal";
+                    lastEl.style.fontSize = "20px";
+                    el.style.fontWeight = "bold";
+                    el.innerHTML = counter;
+                    el.style.fontSize = "40px";
+                    counter++;
+                    lastId = `${y};${x}`;
+                    if (counter > 20) {
+                        clearInterval(interval);
+                    }
+                }, 500);
+            }
+
+            document.getElementById("start").addEventListener("click", game);
+        </script>
+    </body>
+</html>
