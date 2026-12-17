@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    </head>
+    <body>
+        <template id="menu-panel">
+            <button @click="selectItem('pizza', 32)">🍕 Pizza</button>
+            <button @click="selectItem('kawa', 14)">☕️ Kawa</button>
+            <button @click="selectItem('ciasto', 18)">🍰 Ciasto</button>
+        </template>
+        <div id="app">
+            <menu-panel :func-prop="addItemToBill"></menu-panel>
+            <div>RACHUNEK - STOLIK 1</div>
+        </div>
+        <script>
+            const MenuPanel = {
+                template: "#menu-panel",
+                props: ["funcProp"],
+                methods: {
+                    selectItem(name, price) {
+                        this.funcProp({ name, price });
+                    },
+                },
+            };
+            Vue.createApp({
+                data() {
+                    return {
+                        title: "02-components-propfunction-billing-sx.html",
+                        bill: [{ name: "pizza", price: 32 }],
+                    };
+                },
+                components: { "menu-panel": MenuPanel },
+                methods: {
+                    addItemToBill(product) {
+                        console.log(
+                            this.bill.find((a) => a.name == product.name),
+                        );
+                    },
+                },
+            }).mount("#app");
+        </script>
+    </body>
+</html>

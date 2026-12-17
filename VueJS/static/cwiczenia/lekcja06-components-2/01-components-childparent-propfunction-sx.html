@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    </head>
+    <body>
+        <template id="child-comp">
+            <h3>child-component</h3>
+            <button @click="addItem(111)">send 111 to parent</button>
+            <button @click="addItem(222)">send 222 to parent</button>
+            <button @click="addItem(333)">send 333 to parent</button>
+        </template>
+        <div id="app">
+            <div id="parent">
+                Sum in parent: {{parentValue}}
+                <child-comp :func-prop="updateDataInParent"></child-comp>
+            </div>
+        </div>
+
+        <script>
+            const ChildComp = {
+                template: "#child-comp",
+                props: ["funcProp"],
+                methods: {
+                    addItem(val) {
+                        this.funcProp(val);
+                    },
+                },
+            };
+            Vue.createApp({
+                data() {
+                    return {
+                        title: "01-components-childparent-propfunction-sx.html",
+                        parentValue: 0,
+                    };
+                },
+                components: { "child-comp": ChildComp },
+                methods: {
+                    updateDataInParent(val) {
+                        console.log(val);
+                        this.parentValue += val;
+                    },
+                },
+            }).mount("#app");
+        </script>
+    </body>
+</html>
